@@ -6,6 +6,9 @@ locals {
 
 resource "aws_sesv2_configuration_set" "smtp" {
   configuration_set_name = "${var.project_slug}-smtp"
+
+  # Needed to prevent bug: https://github.com/hashicorp/terraform-provider-aws/issues/51115
+  delivery_options {}
 }
 
 resource "aws_sesv2_email_identity" "smtp" {
